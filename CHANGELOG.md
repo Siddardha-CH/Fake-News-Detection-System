@@ -60,6 +60,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Fixed
 
+- `/health` no longer reports the System 2 agent as `ready` just because it is enabled. A local model server is probed (at most every 30 seconds) and shows `ready` or `offline`; a hosted provider shows `unverified` with a key and `off` without one.
 - `fnd check --jsonl` reads its input line by line instead of loading the whole file, and prints each result as soon as it is ready. A line that starts with `{` but is not valid JSON, a JSON array, or a non-string `text` now gets an error row instead of being scored as article text.
 - The legacy TF-IDF fallback no longer downloads NLTK corpora in offline mode (`FND_OFFLINE=true` or `fnd check --offline`); it uses the built-in stopword list when the corpora are missing.
 - The in-memory audit store now keeps only the newest 1,000 bundles, so a long-running server without `FND_AUDIT_SQLITE_PATH` or `FND_DATABASE_URL` no longer grows without limit.
